@@ -33,6 +33,10 @@ Columns:
 | Marketplace categories | Both | Design, Marketing, Writing, Video, Web, Research, Training, Internship. |
 | AI imagery for heroes and demos | Both | Use generated images until real portfolio or listing media exists. |
 | Optional interviews | Both | A listing may offer a supervised interview. Not required to apply. |
+| Graduates and creatives | People | The go-to place to define a goal and show work, not only a teen board. |
+| Offer work or a service | People | A person can present what they can do, in a modern portfolio-first way. |
+| Businesses seeking talent or help | Organizations | Find people, get a project done, or offer training. |
+| A full opportunity catalog | Both | The home screen should feel full: many listings, categories, reels, and next steps. |
 
 ## Keep
 
@@ -82,6 +86,10 @@ Columns:
 | Paid organization plan | After the free youth side is working. |
 | Paid portfolio helpers | After the volunteer path is defined. |
 | Public portfolio links for ages 16–17 | Needs parent consent. |
+| Job offer after the work | The organization can offer a position after a completed opportunity. |
+| Callback certificate | A certificate for completed training or verified work. What it proves is still open. |
+| Mentor later youth | People who have done the work can mentor teens later. Paid or unpaid is undecided. |
+| Goal setting | A young adult can define a goal and see opportunities that move it forward. |
 
 ## Related documents
 

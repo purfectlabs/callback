@@ -1,6 +1,6 @@
 # Callback
 
-Callback is a youth opportunity platform. The working name means getting called back for the role. It has not been checked for trademark or domain availability. FirstGig was set aside because it sounded like freelancing.
+Callback is where graduates, creatives, and young adults define a goal, show their work, and find opportunities. Organizations come to find talent, get help, or offer training. The working name means getting called back for the role. It has not been checked for trademark or domain availability. FirstGig was set aside because it sounded like freelancing.
 
 The planning documents are not legal advice. The version 1 app is a pilot with sample data. It records budget commitments and does not move money.
 

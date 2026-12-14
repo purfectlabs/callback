@@ -6,7 +6,9 @@ The current pilot app in `app/` still follows the earlier loop: generated projec
 
 ## What changed
 
-Callback is a two-sided opportunity platform. Organizations post internships, training, and project listings. Young people sign up, show work, and find those listings. The platform does not collect payment, hold credits, or move money.
+Callback is the place graduates, creatives, and young adults come to define a goal, show their work, and find a large set of real opportunities. Organizations come to find talent, get help, or offer training. The platform does not collect payment, hold credits, or move money.
+
+The product should feel current and full of openings. A person should see work, training, interviews, and next steps, not a thin list of postings.
 
 Listings may show a value, a pay range, a stipend, or that the listing is unpaid training. Any payment happens between the parties, outside Callback.
 
@@ -35,7 +37,9 @@ A listing stays hidden until verification passes. Boosted listings, if they exis
 
 ## Side two: people signing up
 
-Who joins: young people, and the parents, schools, or mentors who supervise minors.
+Who joins: graduates, creatives, young adults, teens with supervision, and the parents, schools, or mentors who support minors.
+
+A person can set a goal, offer work or a service, and browse many opportunities. Categories stay visual: design, marketing, writing, video, web, research, training, and internships, and the list can grow.
 
 Signup needs:
 
@@ -143,6 +147,19 @@ These stay in force unless a later decision replaces them:
 - Parents and schools can see status for minors
 - Youth access stays free
 
+## Path after the first opportunity
+
+Callback should keep a person moving after the first listing is complete.
+
+Later paths, not all in the first US version:
+
+- The organization can offer the person a position
+- Callback can issue a certificate for completed training or verified work
+- A person who has done the work can be invited to mentor later youth and teens
+- Mentoring may be paid or unpaid. That is undecided
+
+A certificate records what was completed and who confirmed it. It is not a substitute for a school credential unless a later decision says so. Mentoring a minor still needs verification, supervision, and the same communication rules as any other adult on the platform.
+
 ## Gaps to decide before the next build
 
 These were not settled in the latest direction. They belong on the build record so they are not forgotten.
@@ -163,17 +180,22 @@ These were not settled in the latest direction. They belong on the build record 
 - Whether boosted listings are allowed in the first US version
 - Whether portfolio help is volunteer-only at launch
 - Trademark and domain check for Callback
+- What a Callback certificate proves, and who can issue it
+- Whether a completed listing can become a job offer inside the platform
+- Whether mentoring later youth is paid, unpaid, or both
+- How wide the first opportunity catalog should be so the home screen feels full
 
 ## Build order
 
 1. Keep this record current when a decision changes.
 2. US signup for organizations and people, with verification status visible to an admin.
-3. Listings for internships, training, and projects, with optional value or range.
-4. Profiles, work examples, and portfolio links, plus a volunteer path for portfolio help.
+3. A full opportunity catalog: internships, training, projects, and services, with optional value or range.
+4. Goal setting, profiles, work examples, and portfolio links, plus a volunteer path for portfolio help.
 5. Agreement records and completion status.
 6. AI matching and an opportunity chat that stays inside the age and verification rules.
-7. Decide incentives and boosted listings only after the US verification loop works.
-8. Consider a global version only after US verification is defined and working.
+7. Certificates, job offers from the organization, and mentoring paths after the first completed opportunity.
+8. Decide incentives and boosted listings only after the US verification loop works.
+9. Consider a global version only after US verification is defined and working.
 
 ## Related documents
 
