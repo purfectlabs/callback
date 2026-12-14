@@ -1,0 +1,15 @@
+# Callback
+
+Callback is a youth opportunity platform. The working name means getting called back for the role. It has not been checked for trademark or domain availability. FirstGig was set aside because it sounded like freelancing.
+
+The planning documents are not legal advice. The version 1 app is a pilot with sample data. It records budget commitments and does not move money.
+
+- [Idea board](docs/youth-opportunity-economy/IDEA_BOARD.md): ideas to build next, keep, decide, or leave for later.
+- [Build record](docs/youth-opportunity-economy/BUILD_RECORD.md): the current direction for the next build, including both sides of the platform, US verification, listings, agreements, portfolios, and AI.
+- [Product spec](docs/youth-opportunity-economy/PRODUCT_SPEC.md): mission, age rules, first features, safety requirements, competitors, and untested pricing.
+- [Pilot plan](docs/youth-opportunity-economy/PILOT_PLAN.md): 10 businesses, one school or youth organization, 30–50 young people, and the checks that decide whether the idea should proceed.
+- [Brand direction](docs/youth-opportunity-economy/BRAND.md): working name, voice, and visual system.
+- [Version 1 pilot app](app/index.html): the working loop. Serve the `app` folder and open it in a browser.
+- [Clickable prototype](prototype/index.html): design and wireframe screens. Serve the `prototype` folder. Use Wireframe to see structure only.
+
+Version 1 planning covers ages 16–24 for supervised paid projects where the law allows. Ages 13–15 are discovery only, with parent and school supervision.

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Callback prototype</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231c1914'/><rect x='6' y='18' width='8' height='8' fill='%23c4512c'/><rect x='16' y='8' width='8' height='18' fill='%231f6b4a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="banner" role="status">Sample screens.</div>
+  <header class="top">
+    <a class="brand" href="#/home" data-nav="home">
+      <span class="mark" aria-hidden="true"></span>
+      <span>
+        <strong>Callback</strong>
+        <small>Get the callback.</small>
+      </span>
+    </a>
+    <div class="tools">
+      <label class="role">
+        Viewing as
+        <select id="role" aria-label="Viewing as">
+          <option value="maya">Maya, 16</option>
+          <option value="jordan">Jordan, 14</option>
+          <option value="owner">Bakery owner</option>
+          <option value="parent">Parent</option>
+          <option value="school">School coordinator</option>
+        </select>
+      </label>
+      <button type="button" id="wire" aria-pressed="false">Wireframe</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <nav class="dock" id="dock" aria-label="Primary"></nav>
+  <script src="app.js"></script>
+</body>
+</html>

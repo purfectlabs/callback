@@ -1,0 +1,45 @@
+# Callback brand
+
+Working name: **Callback**. Tagline: **Get the callback.**
+
+The name is provisional. It refers to the moment someone is called back for the role. Launchpad and FirstGig were set aside: Launchpad felt wrong, and FirstGig sounded like freelancing. Callback has not been checked for trademark or domain availability. Other unchecked names remain Fame, Rudy, Drumline, Runway, YouthWorks, NextForge, SkillSpring, and FutureFoundry.
+
+## Position
+
+Callback creates opportunities. A young person can start without experience, and a business can turn a real need into a project that young person can finish and show.
+
+The voice is direct and specific. It talks about work, hours, budgets, and finished pieces. It sounds current without sounding like a game, and it stays clear enough for a parent or a school coordinator.
+
+## Audience
+
+- Young people, 13–24, starting with supervised discovery at 13–15 and paid projects at 16–24
+- Parents and guardians who need to see status
+- Schools and youth organizations that supervise
+- Small businesses that have a need and no internship program
+
+## Visual system
+
+The look is night-shift and forward-facing: dark field, sharp type, and a mint signal color. It should feel like a tool for the next few years, not a school portal and not a social feed.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| Night | `#071018` | Page background |
+| Panel | `#101C27` | Cards and bars |
+| Ice | `#E7F2F6` | Text |
+| Mist | `#8AA0AD` | Secondary text |
+| Line | `#243646` | Borders |
+| Mint | `#5CF0C8` | Action, verified, focus |
+| Pulse | `#7AA7FF` | Links and secondary signal |
+| Amber | `#FFB15C` | Budgets |
+
+Type: **Syne** for headlines, **Space Grotesk** for interface text. If those fonts do not load, the app falls back to a system sans.
+
+Mark: two rising steps in mint and ice, a first step and a next step. Wordmark is Callback in Syne.
+
+Wireframe mode stays light and plain so structure can be reviewed without the visual system.
+
+## Prototype and version 1
+
+The clickable prototype is in [`prototype/`](../../prototype/). The version 1 pilot app is in [`app/`](../../app/). Both use sample data. Neither moves money.
+
+Open `app/index.html` through a local server for the working pilot. Open `prototype/index.html` for the wireframe and design screens. Use the role switcher to move between a 16-year-old, a 14-year-old, a business owner, a parent, and a school coordinator.
