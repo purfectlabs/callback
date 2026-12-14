@@ -1,12 +1,17 @@
 const STORAGE_KEY = "callback-pilot-v1";
 
 const people = {
+  noor: { name: "Noor Ellis", age: 22, band: "Graduate", canPaid: true, minor: false },
   maya: { name: "Maya Chen", age: 16, band: "Build", canPaid: true, minor: true },
   jordan: { name: "Jordan Hale", age: 14, band: "Discover", canPaid: false, minor: true },
   owner: { name: "Sam Ortiz", age: null, band: "Business", canPaid: false, minor: false },
   parent: { name: "Alex Chen", age: null, band: "Parent", canPaid: false, minor: false },
   school: { name: "Riley Adams", age: null, band: "School", canPaid: false, minor: false },
 };
+
+function isTalent(role = state.role) {
+  return role === "noor" || role === "maya" || role === "jordan";
+}
 
 const seedProjects = [
   project("flyer", "Design a promotional flyer", "Corner Oven Bakery", "Beginner", "5 hours", "Design", 50, 16, "A one-page flyer for the weekend pastry box. Remote design work only.", true),
@@ -17,6 +22,12 @@ const seedProjects = [
   project("training", "Portfolio basics session", "Callback training", "Training", "90 minutes", "Training", 0, 13, "A supervised session on showing work with photos and links.", true),
   project("intern", "Shop-floor marketing internship", "Corner Oven Bakery", "Internship", "4 weeks", "Internship", 0, 16, "A supervised internship. Any pay is arranged outside Callback.", true),
   project("challenge", "Neighborhood story challenge", "Callback discovery", "Personal project", "2 weeks", "Writing", 0, 13, "Interview a local maker, write a short profile, and add it to a private portfolio.", true),
+  project("podcast", "Edit a studio podcast", "Northline Studio", "Creative", "6 hours", "Video", 120, 18, "Cut a 12-minute episode and deliver a clean audio file.", true),
+  project("zine", "Write a weekend zine page", "Riverbend Youth Arts", "Creative", "5 hours", "Writing", 60, 16, "One page on a local maker, with a photo caption.", true),
+  project("logo", "Refresh a cafe mark", "Juniper Cafe", "Graduate", "8 hours", "Design", 180, 18, "A simple mark and two color versions.", true),
+  project("brief", "Write a hiring brief", "Northline Studio", "Graduate", "4 hours", "Research", 90, 18, "A one-page brief for a junior design opening.", true),
+  project("interview", "First interview training", "Callback training", "Training", "60 minutes", "Training", 0, 16, "A supervised practice interview and a short replay.", true),
+  project("assist", "Studio assistant internship", "Northline Studio", "Internship", "6 weeks", "Internship", 0, 18, "Shadow a producer. Any pay is arranged outside Callback.", true),
 ];
 
 const categories = [
@@ -42,9 +53,9 @@ function project(id, title, business, level, hours, kind, budget, minAge, summar
 
 function freshState() {
   return {
-    role: "maya",
+    role: "noor",
     projects: seedProjects.map((item) => ({ ...item })),
-    need: "I own a bakery. I need help with marketing, and I do not have the budget or time to hire someone full-time.",
+    need: "I run a studio. I need help with a podcast edit, a hiring brief, and a junior opening.",
     work: {},
     consent: { maya: false, jordan: false },
     withdrawn: { maya: false, jordan: false },
@@ -52,6 +63,11 @@ function freshState() {
     businessVerified: true,
     category: "All",
     interviews: {},
+    goals: { noor: "Get a studio role", maya: "Build a design portfolio", jordan: "Try writing" },
+    services: {},
+    finder: "",
+    certificates: {},
+    mentorInterest: {},
   };
 }
 
@@ -59,7 +75,15 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return freshState();
-    return { ...freshState(), ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    const next = { ...freshState(), ...parsed };
+    if (!people[next.role]) return freshState();
+    if (!next.goals || typeof next.goals !== "object") next.goals = freshState().goals;
+    if (!next.services || typeof next.services !== "object") next.services = {};
+    if (!next.certificates || typeof next.certificates !== "object") next.certificates = {};
+    if (!next.interviews || typeof next.interviews !== "object") next.interviews = {};
+    if (!next.work || typeof next.work !== "object") next.work = {};
+    return next;
   } catch (error) {
     return freshState();
   }
@@ -72,7 +96,11 @@ const dock = document.getElementById("dock");
 const roleSelect = document.getElementById("role");
 
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    state.storageOk = false;
+  }
 }
 
 function escapeHtml(value) {
@@ -89,7 +117,7 @@ function route() {
 }
 
 function mineStatus(work, role) {
-  if ((role === "maya" || role === "jordan") && work.youth && work.youth !== role) return "Taken";
+  if (isTalent(role) && work.youth && work.youth !== role) return "Taken";
   return work.status;
 }
 
@@ -101,21 +129,21 @@ function workFor(id) {
 }
 
 function money(value) {
-  return value ? `$${value} project budget` : "Unpaid discovery project";
-}
-
-function youthKey() {
-  return state.role === "jordan" ? "jordan" : "maya";
+  return value ? `$${value} listed value` : "Unpaid";
 }
 
 function canApply(project) {
   const person = people[state.role];
-  if (state.role !== "maya" && state.role !== "jordan") return false;
+  if (!isTalent()) return false;
   if (state.withdrawn[state.role]) return false;
   if (person.minor && !state.consent[state.role]) return false;
   if (project.budget > 0 && !person.canPaid) return false;
   if (person.age < project.minAge) return false;
   return project.listed;
+}
+
+function interviewRequested(id) {
+  return Object.keys(state.interviews).some((key) => key.endsWith(`:${id}`) && state.interviews[key]);
 }
 
 function categoryImage(kind) {
@@ -128,7 +156,8 @@ function visibleProjects() {
     if (!project.listed && state.role !== "owner") return false;
     if (state.category && state.category !== "All" && project.kind !== state.category) return false;
     if (state.role === "jordan") return project.minAge <= 15;
-    if (state.role === "maya") return true;
+    if (state.role === "maya") return project.minAge <= 16;
+    if (state.role === "noor") return true;
     return true;
   });
 }
@@ -150,9 +179,9 @@ function reelRow(kind) {
 }
 
 function navItems() {
-  if (state.role === "owner") return [["home", "Studio"], ["create", "Create"], ["explore", "Projects"]];
+  if (state.role === "owner") return [["home", "Studio"], ["create", "Create"], ["explore", "Openings"], ["talent", "Talent"]];
   if (state.role === "parent" || state.role === "school") return [["home", "Overview"], ["dashboard", "Status"], ["portfolio", "Portfolio"]];
-  return [["home", "Home"], ["explore", "Explore"], ["community", "Community"], ["portfolio", "Portfolio"]];
+  return [["home", "Home"], ["explore", "Explore"], ["find", "Find"], ["community", "Report"], ["portfolio", "Portfolio"]];
 }
 
 function renderDock(current) {
@@ -184,7 +213,8 @@ function gateNote() {
 
 function homeYouth() {
   const person = people[state.role];
-  const featured = visibleProjects().slice(0, 3);
+  const featured = visibleProjects().slice(0, 6);
+  const goal = state.goals[state.role] || "";
   return `<section class="hero-visual">
     <img src="media/hero-youth.jpg" alt="">
     <div class="hero-copy">
@@ -194,14 +224,20 @@ function homeYouth() {
     </div>
   </section>
   ${gateNote()}
+  <form class="goal" id="goal-form">
+    <label class="block">Goal
+      <input id="goal" type="text" maxlength="80" value="${escapeHtml(goal)}">
+    </label>
+    <button class="btn secondary" type="submit">Save goal</button>
+  </form>
   ${reelRow("youth")}
   ${categoryRow()}
   <div class="grid">${featured.map(projectCard).join("")}</div>`;
 }
 
 function homeOwner() {
-  const drafts = state.projects.filter((item) => !item.listed && item.business === "Corner Oven Bakery");
-  const listed = state.projects.filter((item) => item.listed && item.budget > 0);
+  const drafts = state.projects.filter((item) => !item.listed);
+  const listed = state.projects.filter((item) => item.listed);
   return `<section class="hero-visual">
     <img src="media/hero-employer.jpg" alt="">
     <div class="hero-copy">
@@ -215,7 +251,7 @@ function homeOwner() {
   <div class="grid">
     <article class="card media-card"><img src="media/cat-design.jpg" alt=""><h3>${drafts.length} drafts</h3></article>
     <article class="card media-card"><img src="media/cat-internship.jpg" alt=""><h3>${listed.length} live</h3></article>
-    <article class="card media-card"><img src="media/reel-interview.jpg" alt=""><h3>Interviews</h3><p class="meta">Optional</p></article>
+    <article class="card media-card"><img src="media/reel-portfolio.jpg" alt=""><h3><a href="#/talent">Talent</a></h3></article>
   </div>`;
 }
 
@@ -242,19 +278,27 @@ function explore() {
 function projectView(id) {
   const item = state.projects.find((project) => project.id === id);
   if (!item) return `<h1>Project not found</h1>`;
+  if (state.role === "jordan" && item.budget > 0) {
+    return `<h1>This opening is not in your catalog</h1><a class="btn" href="#/explore">Back to explore</a>`;
+  }
+  if (isTalent() && people[state.role].age < item.minAge) {
+    return `<h1>This opening starts at age ${item.minAge}</h1><a class="btn" href="#/explore">Back to explore</a>`;
+  }
   const work = state.work[id] || { status: "open", youth: "", note: "", hours: 0, messages: [] };
   const person = people[state.role];
   const mine = work.youth === state.role;
   let action = "";
-  if (state.role === "maya" || state.role === "jordan") {
+  if (isTalent()) {
     if (mine && work.status === "confirmed") {
       action = `<p class="note">Confirmed. This work is on the portfolio.</p>`;
     } else if (mine && work.status === "submitted") {
-      action = `<p>Submission note: ${escapeHtml(work.note || "No note")}</p><button class="btn" data-confirm="${id}">Supervisor confirms the work</button>`;
+      action = `<p>Submission note: ${escapeHtml(work.note || "No note")}</p><p class="note">Waiting for the organization or supervisor to confirm.</p>`;
     } else if (mine && work.status === "in progress") {
       action = `<a class="btn" href="#/workspace/${id}">Open workspace</a>`;
+    } else if (people[state.role].age && people[state.role].age < item.minAge) {
+      action = `<p class="note">This opening starts at age ${item.minAge}.</p>`;
     } else if (work.youth && !mine && work.status !== "open") {
-      action = `<p class="note">Another young person is already on this project.</p>`;
+      action = `<p class="note">Another person is already on this opening.</p>`;
     } else if (!canApply(item)) {
       action = `<p class="note">This project is not open for ${escapeHtml(person.name)} right now.</p>`;
     } else {
@@ -273,9 +317,9 @@ function projectView(id) {
       <img class="detail-image" src="${categoryImage(item.kind)}" alt="">
       <p class="price">${money(item.budget)}</p>
       <p class="meta">${escapeHtml(item.hours)} · ${escapeHtml(item.safety)}</p>
-      <p class="meta">Interview: ${state.interviews[id] ? "Requested" : "Optional"}</p>
-      ${(state.role === "maya" || state.role === "jordan" || state.role === "owner") ? `<button class="btn secondary" data-interview="${id}">Request interview</button>` : ""}
-      <p class="meta">Status: ${escapeHtml(mineStatus(work, state.role))}</p>
+      <p class="meta">Interview: ${interviewRequested(id) ? "Requested" : "Optional"}</p>
+      ${((isTalent() && canApply(item) && !state.interviews[`${state.role}:${id}`]) || (state.role === "owner" && !interviewRequested(id))) ? `<button class="btn secondary" data-interview="${id}">Request interview</button>` : ""}
+      <p class="meta">Status: ${escapeHtml(people[state.role].age && people[state.role].age < item.minAge ? "Age " + item.minAge + "+" : mineStatus(work, state.role))}</p>
       ${action}
     </article>`;
 }
@@ -284,7 +328,7 @@ function workspace(id) {
   const item = state.projects.find((project) => project.id === id);
   const work = workFor(id);
   if (!item) return `<h1>Workspace not found</h1>`;
-  if (work.youth && work.youth !== state.role && (state.role === "maya" || state.role === "jordan")) {
+  if (work.youth && work.youth !== state.role && isTalent()) {
     return `<h1>This workspace belongs to another young person</h1><a class="btn" href="#/project/${id}">Open project</a>`;
   }
   if (work.status === "open") return `<h1>Apply before opening the workspace</h1><a class="btn" href="#/project/${id}">Open project</a>`;
@@ -320,14 +364,53 @@ function workspace(id) {
 }
 
 function portfolio() {
-  const youth = state.role === "jordan" ? "jordan" : "maya";
+  const youth = isTalent() ? state.role : "maya";
   const items = state.projects.filter((item) => state.work[item.id] && state.work[item.id].status === "confirmed" && state.work[item.id].youth === youth);
+  const service = state.services[youth] || "";
+  const cert = state.certificates[youth];
   return `<h1>Portfolio</h1>
-    <p class="lede">Verified work appears after a supervisor confirms it. For anyone under 18, this stays private to the young person, parent, and school.</p>
+    <p class="meta">${escapeHtml(state.goals[youth] || "No goal yet")}</p>
+    <form class="goal" id="service-form">
+      <label class="block">Offer a service
+        <input id="service" type="text" maxlength="80" value="${escapeHtml(service)}" placeholder="Logo refresh, podcast edit">
+      </label>
+      <button class="btn secondary" type="submit">Save offer</button>
+    </form>
     <div class="grid">
-      ${items.length ? items.map((item) => `<article class="card"><span class="pill pine">Verified</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.summary)}</p></article>`).join("") : `<article class="card"><h3>No verified work yet</h3><p>Finish a project and have it confirmed.</p></article>`}
-      <article class="card"><span class="pill">Self-described</span><h3>Drawing, writing, beginner web</h3><p>Shown as self-described until a project confirms it.</p></article>
+      ${items.length ? items.map((item) => `<article class="card media-card"><img src="${categoryImage(item.kind)}" alt=""><span class="pill pine">Verified</span><h3>${escapeHtml(item.title)}</h3></article>`).join("") : `<article class="card"><h3>No verified work yet</h3></article>`}
+      ${cert ? `<article class="card"><span class="pill pine">Callback certificate</span><h3>${escapeHtml(cert)}</h3></article>` : ""}
+      ${cert && state.role === "noor" ? `<article class="card"><h3>Mentor later</h3><p class="meta">${state.mentorInterest.noor ? "Interest recorded" : "Paid or unpaid, still open"}</p><button class="btn secondary" id="mentor">Offer to mentor</button></article>` : ""}
     </div>`;
+}
+
+function talentView() {
+  if (state.role !== "owner") return `<h1>Talent is for organizations</h1>`;
+  const rows = ["noor", "maya", "jordan"].map((id) => {
+    const person = people[id];
+    const offer = state.services[id] ? escapeHtml(state.services[id]) : "No service offer yet";
+    const goal = state.goals[id] ? escapeHtml(state.goals[id]) : "No goal yet";
+    return `<article class="card media-card"><img src="media/reel-portfolio.jpg" alt=""><h3>${escapeHtml(person.name)}</h3><p class="meta">${escapeHtml(person.band)}</p><p>${goal}</p><p class="meta">${offer}</p></article>`;
+  }).join("");
+  return `<h1>Talent</h1><p class="meta">Sample people and the offers they saved.</p><div class="grid">${rows}</div>`;
+}
+
+function findView() {
+  const query = (state.finder || state.goals[state.role] || "").toLowerCase();
+  const words = query.split(/\s+/).filter((word) => word.length > 2);
+  const matches = visibleProjects().filter((item) => {
+    if (!words.length) return true;
+    const hay = `${item.title} ${item.kind} ${item.business} ${item.summary}`.toLowerCase();
+    return words.every((word) => hay.includes(word));
+  }).slice(0, 6);
+  return `<h1>Find</h1>
+    <form class="goal" id="find-form">
+      <label class="block">What do you want next
+        <input id="finder" type="text" maxlength="80" value="${escapeHtml(state.finder || state.goals[state.role] || "")}">
+      </label>
+      <button class="btn" type="submit">Find openings</button>
+    </form>
+    <p class="meta">Local finder. It matches the catalog. It does not promise a placement.</p>
+    <div class="grid">${matches.map(projectCard).join("")}</div>`;
 }
 
 function community() {
@@ -350,6 +433,13 @@ function generateDrafts(need) {
   const text = need.toLowerCase();
   const blocked = ["drive", "roof", "weapon", "hazard", "ladder", "forklift"];
   if (blocked.some((word) => text.includes(word))) return [];
+  if (text.includes("studio") || text.includes("podcast")) {
+    return [
+      project("draft-notes", "Write podcast show notes", "Northline Studio", "Creative", "3 hours", "Writing", 50, 18, "Show notes and timestamps for one episode.", false),
+      project("draft-kit", "Build an interview kit", "Northline Studio", "Graduate", "5 hours", "Research", 80, 18, "Questions and a score sheet for a junior opening.", false),
+      project("draft-photo", "Studio photo assist internship", "Northline Studio", "Internship", "4 weeks", "Internship", 0, 18, "Assist a shoot. Any pay is arranged outside Callback.", false),
+    ];
+  }
   if (text.includes("bakery") || text.includes("marketing")) {
     return [
       project("draft-flyer", "Design a promotional flyer", "Corner Oven Bakery", "Beginner", "5 hours", "Design", 50, 16, "A one-page flyer for the weekend pastry box.", false),
@@ -360,8 +450,8 @@ function generateDrafts(need) {
     ];
   }
   return [
-    project("draft-brief", "Write a one-page brief", "Corner Oven Bakery", "Beginner", "4 hours", "Writing", 40, 16, `Turn this need into a short brief: ${need}`, false),
-    project("draft-scan", "Summarize three options", "Corner Oven Bakery", "Beginner", "6 hours", "Research", 60, 16, "Compare three ways to meet the need and recommend one.", false),
+    project("draft-brief", "Write a one-page brief", "Northline Studio", "Beginner", "4 hours", "Writing", 40, 16, "Turn the need into a short brief.", false),
+    project("draft-scan", "Summarize three options", "Northline Studio", "Beginner", "6 hours", "Research", 60, 16, "Compare three ways to meet the need and recommend one.", false),
   ];
 }
 
@@ -371,7 +461,7 @@ function createView() {
     <span class="pill clay">Draft</span>
     <label class="block">Title <input type="text" data-edit="${item.id}" data-field="title" value="${escapeHtml(item.title)}"></label>
     <label class="block">Budget <input type="text" data-edit="${item.id}" data-field="budget" value="${escapeHtml(item.budget)}"></label>
-    <p class="meta">${escapeHtml(item.hours)} · ages ${item.minAge}+ · ${escapeHtml(item.safety)}</p>
+    <p class="meta">${escapeHtml(item.business)} · ${escapeHtml(item.hours)} · ages ${item.minAge}+</p>
     <p>${escapeHtml(item.summary)}</p>
     <button class="btn clay" data-fund="${item.id}">Approve and record commitment</button>
   </article>`).join("") : `<article class="card"><p>Generate projects from the need. Nothing is listed until a commitment is recorded.</p></article>`;
@@ -382,7 +472,7 @@ function createView() {
           <textarea id="need">${escapeHtml(state.need)}</textarea>
         </label>
         <button class="btn" id="generate">Generate projects</button>
-        <p class="note">Local generator. A bakery or marketing need becomes the five projects in the spec. Hazardous requests are refused.</p>
+        <p class="note">Local generator. A studio need becomes podcast, hiring, and internship drafts. Hazardous requests are refused.</p>
       </section>
       <section class="stack">${cards}</section>
     </div>`;
@@ -393,8 +483,9 @@ function dashboard() {
     const work = state.work[item.id];
     return `<article class="card">
       <h3>${escapeHtml(item.title)}</h3>
-      <p class="meta">Maya Chen · supervisor Riley Adams</p>
+      <p class="meta">${work && work.youth && people[work.youth] ? escapeHtml(people[work.youth].name) : "No applicant yet"} · supervisor Riley Adams</p>
       <p>${work ? escapeHtml(work.status) : "Open"}</p>
+      <p class="meta">Interview: ${work && work.youth && state.interviews[`${work.youth}:${item.id}`] ? "Requested" : "None"}</p>
       ${work && work.note ? `<p>Submission note: ${escapeHtml(work.note)}</p>` : ""}
       <p class="meta">Hours logged: ${work ? Number(work.hours) || 0 : 0}</p>
       <p class="price">${money(item.budget)}</p>
@@ -409,6 +500,8 @@ function dashboard() {
     <button class="btn secondary" data-consent="jordan">Record consent for Jordan</button>
     <button class="btn secondary" data-withdraw="maya">Withdraw Maya</button>
     <button class="btn secondary" data-restore="maya">Restore Maya</button>
+    <button class="btn secondary" data-withdraw="jordan">Withdraw Jordan</button>
+    <button class="btn secondary" data-restore="jordan">Restore Jordan</button>
   </article>` : "";
   return `<h1>${state.role === "parent" ? "Parent status" : "School status"}</h1>
     <p class="lede">Sample pilot records stay in this browser.</p>
@@ -433,10 +526,12 @@ function render() {
   else if (current.name === "workspace") html = workspace(current.id);
   else if (current.name === "portfolio") html = portfolio();
   else if (current.name === "community") html = community();
+  else if (current.name === "find") html = findView();
+  else if (current.name === "talent") html = talentView();
   else if (current.name === "create") html = createView();
   else if (current.name === "dashboard") html = dashboard();
   else html = `<h1>Page not found</h1>`;
-  app.innerHTML = `<p class="meta">Viewing as ${escapeHtml(people[state.role].name)}</p>${html}`;
+  app.innerHTML = html;
 }
 
 roleSelect.addEventListener("change", () => {
@@ -454,6 +549,30 @@ document.getElementById("reset").addEventListener("click", () => {
 });
 
 window.addEventListener("hashchange", render);
+
+app.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.target;
+  if (!(form instanceof HTMLFormElement)) return;
+  if (form.id === "goal-form") {
+    const goal = document.getElementById("goal");
+    if (goal instanceof HTMLInputElement) state.goals[state.role] = goal.value.trim();
+    save();
+    render();
+  }
+  if (form.id === "service-form") {
+    const service = document.getElementById("service");
+    if (service instanceof HTMLInputElement) state.services[state.role] = service.value.trim();
+    save();
+    render();
+  }
+  if (form.id === "find-form") {
+    const finder = document.getElementById("finder");
+    if (finder instanceof HTMLInputElement) state.finder = finder.value.trim();
+    save();
+    render();
+  }
+});
 
 app.addEventListener("input", (event) => {
   const target = event.target;
@@ -496,7 +615,7 @@ app.addEventListener("click", (event) => {
     work.youth = state.role;
     work.messages = [
       { from: "Riley Adams", text: "Keep the first draft inside this workspace." },
-      { from: "Sam Ortiz", text: "Use the bakery colors from the brief." },
+      { from: item.business, text: "Follow the brief for this opening." },
     ];
     save();
     location.hash = `#/workspace/${applyId}`;
@@ -531,7 +650,17 @@ app.addEventListener("click", (event) => {
   }
   const confirmId = target.getAttribute("data-confirm");
   if (confirmId) {
-    workFor(confirmId).status = "confirmed";
+    if (state.role !== "owner" && state.role !== "school") return;
+    const work = workFor(confirmId);
+    const item = state.projects.find((project) => project.id === confirmId);
+    work.status = "confirmed";
+    if (work.youth && item) state.certificates[work.youth] = `${item.title} · confirmed by ${people[state.role].name}`;
+    save();
+    render();
+    return;
+  }
+  if (target.id === "mentor") {
+    state.mentorInterest.noor = true;
     save();
     render();
     return;
@@ -546,7 +675,9 @@ app.addEventListener("click", (event) => {
   }
   const interviewId = target.getAttribute("data-interview");
   if (interviewId) {
-    state.interviews[interviewId] = true;
+    const item = state.projects.find((project) => project.id === interviewId);
+    if (!item || (state.role !== "owner" && !canApply(item))) return;
+    state.interviews[`${state.role}:${interviewId}`] = true;
     save();
     render();
     return;
