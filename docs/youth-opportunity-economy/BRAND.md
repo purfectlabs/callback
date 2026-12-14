@@ -12,7 +12,7 @@ The voice is direct and specific. It talks about work, hours, budgets, and finis
 
 ## Audience
 
-- Young people, 13–24, starting with supervised discovery at 13–15 and paid projects at 16–24
+- Graduates, creatives, and young adults, plus teens with supervision
 - Parents and guardians who need to see status
 - Schools and youth organizations that supervise
 - Small businesses that have a need and no internship program
@@ -42,4 +42,4 @@ Wireframe mode stays light and plain so structure can be reviewed without the vi
 
 The clickable prototype is in [`prototype/`](../../prototype/). The version 1 pilot app is in [`app/`](../../app/). Both use sample data. Neither moves money.
 
-Open `app/index.html` through a local server for the working pilot. Open `prototype/index.html` for the wireframe and design screens. Use the role switcher to move between a 16-year-old, a 14-year-old, a business owner, a parent, and a school coordinator.
+Open `app/index.html` through a local server for the working pilot. Open `prototype/index.html` for the wireframe and design screens. Use the role switcher to move between a graduate, a 16-year-old, a 14-year-old, a studio owner, a parent, and a school coordinator.

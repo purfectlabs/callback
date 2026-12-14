@@ -75,7 +75,15 @@ function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return freshState();
-    return { ...freshState(), ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    const next = { ...freshState(), ...parsed };
+    if (!people[next.role]) return freshState();
+    if (!next.goals || typeof next.goals !== "object") next.goals = freshState().goals;
+    if (!next.services || typeof next.services !== "object") next.services = {};
+    if (!next.certificates || typeof next.certificates !== "object") next.certificates = {};
+    if (!next.interviews || typeof next.interviews !== "object") next.interviews = {};
+    if (!next.work || typeof next.work !== "object") next.work = {};
+    return next;
   } catch (error) {
     return freshState();
   }
@@ -88,7 +96,11 @@ const dock = document.getElementById("dock");
 const roleSelect = document.getElementById("role");
 
 function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (error) {
+    state.storageOk = false;
+  }
 }
 
 function escapeHtml(value) {
@@ -117,7 +129,7 @@ function workFor(id) {
 }
 
 function money(value) {
-  return value ? `$${value} project budget` : "Unpaid discovery project";
+  return value ? `$${value} listed value` : "Unpaid";
 }
 
 function canApply(project) {
@@ -128,6 +140,10 @@ function canApply(project) {
   if (project.budget > 0 && !person.canPaid) return false;
   if (person.age < project.minAge) return false;
   return project.listed;
+}
+
+function interviewRequested(id) {
+  return Object.keys(state.interviews).some((key) => key.endsWith(`:${id}`) && state.interviews[key]);
 }
 
 function categoryImage(kind) {
@@ -163,9 +179,9 @@ function reelRow(kind) {
 }
 
 function navItems() {
-  if (state.role === "owner") return [["home", "Studio"], ["create", "Create"], ["explore", "Openings"]];
+  if (state.role === "owner") return [["home", "Studio"], ["create", "Create"], ["explore", "Openings"], ["talent", "Talent"]];
   if (state.role === "parent" || state.role === "school") return [["home", "Overview"], ["dashboard", "Status"], ["portfolio", "Portfolio"]];
-  return [["home", "Home"], ["explore", "Explore"], ["find", "Find"], ["portfolio", "Portfolio"]];
+  return [["home", "Home"], ["explore", "Explore"], ["find", "Find"], ["community", "Report"], ["portfolio", "Portfolio"]];
 }
 
 function renderDock(current) {
@@ -220,8 +236,8 @@ function homeYouth() {
 }
 
 function homeOwner() {
-  const drafts = state.projects.filter((item) => !item.listed && item.business === "Corner Oven Bakery");
-  const listed = state.projects.filter((item) => item.listed && item.budget > 0);
+  const drafts = state.projects.filter((item) => !item.listed);
+  const listed = state.projects.filter((item) => item.listed);
   return `<section class="hero-visual">
     <img src="media/hero-employer.jpg" alt="">
     <div class="hero-copy">
@@ -235,7 +251,7 @@ function homeOwner() {
   <div class="grid">
     <article class="card media-card"><img src="media/cat-design.jpg" alt=""><h3>${drafts.length} drafts</h3></article>
     <article class="card media-card"><img src="media/cat-internship.jpg" alt=""><h3>${listed.length} live</h3></article>
-    <article class="card media-card"><img src="media/reel-interview.jpg" alt=""><h3>Interviews</h3><p class="meta">Optional</p></article>
+    <article class="card media-card"><img src="media/reel-portfolio.jpg" alt=""><h3><a href="#/talent">Talent</a></h3></article>
   </div>`;
 }
 
@@ -262,6 +278,12 @@ function explore() {
 function projectView(id) {
   const item = state.projects.find((project) => project.id === id);
   if (!item) return `<h1>Project not found</h1>`;
+  if (state.role === "jordan" && item.budget > 0) {
+    return `<h1>This opening is not in your catalog</h1><a class="btn" href="#/explore">Back to explore</a>`;
+  }
+  if (isTalent() && people[state.role].age < item.minAge) {
+    return `<h1>This opening starts at age ${item.minAge}</h1><a class="btn" href="#/explore">Back to explore</a>`;
+  }
   const work = state.work[id] || { status: "open", youth: "", note: "", hours: 0, messages: [] };
   const person = people[state.role];
   const mine = work.youth === state.role;
@@ -270,7 +292,7 @@ function projectView(id) {
     if (mine && work.status === "confirmed") {
       action = `<p class="note">Confirmed. This work is on the portfolio.</p>`;
     } else if (mine && work.status === "submitted") {
-      action = `<p>Submission note: ${escapeHtml(work.note || "No note")}</p><button class="btn" data-confirm="${id}">Supervisor confirms the work</button>`;
+      action = `<p>Submission note: ${escapeHtml(work.note || "No note")}</p><p class="note">Waiting for the organization or supervisor to confirm.</p>`;
     } else if (mine && work.status === "in progress") {
       action = `<a class="btn" href="#/workspace/${id}">Open workspace</a>`;
     } else if (people[state.role].age && people[state.role].age < item.minAge) {
@@ -295,8 +317,8 @@ function projectView(id) {
       <img class="detail-image" src="${categoryImage(item.kind)}" alt="">
       <p class="price">${money(item.budget)}</p>
       <p class="meta">${escapeHtml(item.hours)} · ${escapeHtml(item.safety)}</p>
-      <p class="meta">Interview: ${state.interviews[`${state.role}:${id}`] ? "Requested" : "Optional"}</p>
-      ${((isTalent() && canApply(item)) || state.role === "owner") ? `<button class="btn secondary" data-interview="${id}">Request interview</button>` : ""}
+      <p class="meta">Interview: ${interviewRequested(id) ? "Requested" : "Optional"}</p>
+      ${((isTalent() && canApply(item) && !state.interviews[`${state.role}:${id}`]) || (state.role === "owner" && !interviewRequested(id))) ? `<button class="btn secondary" data-interview="${id}">Request interview</button>` : ""}
       <p class="meta">Status: ${escapeHtml(people[state.role].age && people[state.role].age < item.minAge ? "Age " + item.minAge + "+" : mineStatus(work, state.role))}</p>
       ${action}
     </article>`;
@@ -361,12 +383,24 @@ function portfolio() {
     </div>`;
 }
 
+function talentView() {
+  if (state.role !== "owner") return `<h1>Talent is for organizations</h1>`;
+  const rows = ["noor", "maya", "jordan"].map((id) => {
+    const person = people[id];
+    const offer = state.services[id] ? escapeHtml(state.services[id]) : "No service offer yet";
+    const goal = state.goals[id] ? escapeHtml(state.goals[id]) : "No goal yet";
+    return `<article class="card media-card"><img src="media/reel-portfolio.jpg" alt=""><h3>${escapeHtml(person.name)}</h3><p class="meta">${escapeHtml(person.band)}</p><p>${goal}</p><p class="meta">${offer}</p></article>`;
+  }).join("");
+  return `<h1>Talent</h1><p class="meta">Sample people and the offers they saved.</p><div class="grid">${rows}</div>`;
+}
+
 function findView() {
   const query = (state.finder || state.goals[state.role] || "").toLowerCase();
+  const words = query.split(/\s+/).filter((word) => word.length > 2);
   const matches = visibleProjects().filter((item) => {
-    if (!query) return true;
+    if (!words.length) return true;
     const hay = `${item.title} ${item.kind} ${item.business} ${item.summary}`.toLowerCase();
-    return query.split(/\s+/).some((word) => word.length > 2 && hay.includes(word));
+    return words.every((word) => hay.includes(word));
   }).slice(0, 6);
   return `<h1>Find</h1>
     <form class="goal" id="find-form">
@@ -449,8 +483,9 @@ function dashboard() {
     const work = state.work[item.id];
     return `<article class="card">
       <h3>${escapeHtml(item.title)}</h3>
-      <p class="meta">Maya Chen · supervisor Riley Adams</p>
+      <p class="meta">${work && work.youth && people[work.youth] ? escapeHtml(people[work.youth].name) : "No applicant yet"} · supervisor Riley Adams</p>
       <p>${work ? escapeHtml(work.status) : "Open"}</p>
+      <p class="meta">Interview: ${work && work.youth && state.interviews[`${work.youth}:${item.id}`] ? "Requested" : "None"}</p>
       ${work && work.note ? `<p>Submission note: ${escapeHtml(work.note)}</p>` : ""}
       <p class="meta">Hours logged: ${work ? Number(work.hours) || 0 : 0}</p>
       <p class="price">${money(item.budget)}</p>
@@ -465,6 +500,8 @@ function dashboard() {
     <button class="btn secondary" data-consent="jordan">Record consent for Jordan</button>
     <button class="btn secondary" data-withdraw="maya">Withdraw Maya</button>
     <button class="btn secondary" data-restore="maya">Restore Maya</button>
+    <button class="btn secondary" data-withdraw="jordan">Withdraw Jordan</button>
+    <button class="btn secondary" data-restore="jordan">Restore Jordan</button>
   </article>` : "";
   return `<h1>${state.role === "parent" ? "Parent status" : "School status"}</h1>
     <p class="lede">Sample pilot records stay in this browser.</p>
@@ -490,6 +527,7 @@ function render() {
   else if (current.name === "portfolio") html = portfolio();
   else if (current.name === "community") html = community();
   else if (current.name === "find") html = findView();
+  else if (current.name === "talent") html = talentView();
   else if (current.name === "create") html = createView();
   else if (current.name === "dashboard") html = dashboard();
   else html = `<h1>Page not found</h1>`;
@@ -577,7 +615,7 @@ app.addEventListener("click", (event) => {
     work.youth = state.role;
     work.messages = [
       { from: "Riley Adams", text: "Keep the first draft inside this workspace." },
-      { from: "Sam Ortiz", text: "Use the bakery colors from the brief." },
+      { from: item.business, text: "Follow the brief for this opening." },
     ];
     save();
     location.hash = `#/workspace/${applyId}`;
@@ -612,9 +650,11 @@ app.addEventListener("click", (event) => {
   }
   const confirmId = target.getAttribute("data-confirm");
   if (confirmId) {
+    if (state.role !== "owner" && state.role !== "school") return;
     const work = workFor(confirmId);
+    const item = state.projects.find((project) => project.id === confirmId);
     work.status = "confirmed";
-    if (work.youth) state.certificates[work.youth] = "Completed verified work";
+    if (work.youth && item) state.certificates[work.youth] = `${item.title} · confirmed by ${people[state.role].name}`;
     save();
     render();
     return;
@@ -635,6 +675,8 @@ app.addEventListener("click", (event) => {
   }
   const interviewId = target.getAttribute("data-interview");
   if (interviewId) {
+    const item = state.projects.find((project) => project.id === interviewId);
+    if (!item || (state.role !== "owner" && !canApply(item))) return;
     state.interviews[`${state.role}:${interviewId}`] = true;
     save();
     render();

@@ -12,4 +12,4 @@ The planning documents are not legal advice. The app is a usable pilot with samp
 - [Version 1 pilot app](app/index.html): the working loop. Serve the `app` folder and open it in a browser.
 - [Clickable prototype](prototype/index.html): design and wireframe screens. Serve the `prototype` folder. Use Wireframe to see structure only.
 
-Version 1 planning covers ages 16–24 for supervised paid projects where the law allows. Ages 13–15 are discovery only, with parent and school supervision.
+The pilot includes graduates, teens, and organizations. Ages 13–15 stay on discovery and training. Ages 16–17 need consent. Payment stays outside the platform.

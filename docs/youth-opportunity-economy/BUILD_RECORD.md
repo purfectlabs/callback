@@ -2,7 +2,7 @@
 
 Working name: **Callback**. This is the record of what the product should be built on after the December 13, 2026 direction. It updates the earlier paid-project pilot. It is not legal advice.
 
-The current pilot app in `app/` still follows the earlier loop: generated projects, recorded budget commitments, and supervisor confirmation. That app is a design and flow sample. The next build should follow this record.
+The pilot app in `app/` now includes graduates, goals, a fuller catalog, a finder, service offers, certificates, and mentor interest. It is still a sample. It does not move money or run real identity checks.
 
 ## What changed
 
