@@ -21,6 +21,8 @@ The voice is direct and specific. It talks about work, hours, budgets, and finis
 
 The look is night-shift and forward-facing: dark field, sharp type, and a mint signal color. It should feel like a tool for the next few years, not a school portal and not a social feed.
 
+The sources behind the light and dark discussion are in [VISUAL_RESEARCH.md](VISUAL_RESEARCH.md). Those notes cover reading studies, preference surveys, Apple’s appearance guidance, and the platforms teens use. They are separate from the current dark pilot.
+
 | Token | Value | Use |
 | --- | --- | --- |
 | Night | `#071018` | Page background |
