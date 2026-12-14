@@ -197,10 +197,17 @@ textarea { min-height: 110px; resize: vertical; }
 .media-card .pill, .media-card h3, .media-card p, .media-card .btn { margin-left: 14px; margin-right: 14px; }
 .media-card h3 { font-size: 20px; }
 .detail-image { height: 220px; border-radius: 16px; margin-bottom: 12px; }
+.goal { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; margin-top: 16px; }
+.goal .block { flex: 1; min-width: 220px; }
 
 @media (max-width: 800px) {
   .grid, .split { grid-template-columns: 1fr; }
   .top, main { padding-left: 16px; padding-right: 16px; }
+  .top { padding-top: 10px; }
+  .brand strong { font-size: 22px; }
+  .tools { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+  .role { width: 100%; }
+  .role select { flex: 1; min-width: 0; }
   .dock { width: calc(100% - 20px); justify-content: space-around; }
   .dock a { padding: 8px 8px; font-size: 13px; }
 }

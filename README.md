@@ -2,7 +2,7 @@
 
 Callback is where graduates, creatives, and young adults define a goal, show their work, and find opportunities. Organizations come to find talent, get help, or offer training. The working name means getting called back for the role. It has not been checked for trademark or domain availability. FirstGig was set aside because it sounded like freelancing.
 
-The planning documents are not legal advice. The version 1 app is a pilot with sample data. It records budget commitments and does not move money.
+The planning documents are not legal advice. The app is a usable pilot with sample people and sample opportunities. It records goals, listings, interviews, completed work, and certificates. It does not move money.
 
 - [Idea board](docs/youth-opportunity-economy/IDEA_BOARD.md): ideas to build next, keep, decide, or leave for later.
 - [Build record](docs/youth-opportunity-economy/BUILD_RECORD.md): the current direction for the next build, including both sides of the platform, US verification, listings, agreements, portfolios, and AI.
