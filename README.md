@@ -9,6 +9,7 @@ The planning documents are not legal advice. The app is a usable pilot with samp
 - [Product spec](docs/youth-opportunity-economy/PRODUCT_SPEC.md): mission, age rules, first features, safety requirements, competitors, and untested pricing.
 - [Pilot plan](docs/youth-opportunity-economy/PILOT_PLAN.md): 10 businesses, one school or youth organization, 30–50 young people, and the checks that decide whether the idea should proceed.
 - [Brand direction](docs/youth-opportunity-economy/BRAND.md): working name, voice, and visual system.
+- [Visual research](docs/youth-opportunity-economy/VISUAL_RESEARCH.md): where to read about light and dark appearance, contrast, and the platforms this age group uses.
 - [Pilot app](app/index.html): the working loop. Serve the `app` folder and open it in a browser. The repository root also opens that app.
 - [Clickable prototype](prototype/index.html): design and wireframe screens. Serve the `prototype` folder. Use Wireframe to see structure only.
 
