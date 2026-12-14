@@ -10,6 +10,7 @@ The planning documents are not legal advice. The app is a usable pilot with samp
 - [Pilot plan](docs/youth-opportunity-economy/PILOT_PLAN.md): 10 businesses, one school or youth organization, 30–50 young people, and the checks that decide whether the idea should proceed.
 - [Brand direction](docs/youth-opportunity-economy/BRAND.md): working name, voice, and visual system.
 - [Pilot app](app/index.html): the working loop. Serve the `app` folder and open it in a browser. The repository root also opens that app.
+- Tests: from the repository root, run `npm install` and `npm test`. The suite opens the sample pilot in Chrome and checks age gates, consent, confirmation, reports, and the finder.
 - [Clickable prototype](prototype/index.html): design and wireframe screens. Serve the `prototype` folder. Use Wireframe to see structure only.
 
 The pilot includes graduates, teens, and organizations. Ages 13–15 stay on discovery and training. Ages 16–17 need consent. Payment stays outside the platform.
