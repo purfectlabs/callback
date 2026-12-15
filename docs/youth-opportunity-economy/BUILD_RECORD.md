@@ -203,3 +203,4 @@ These were not settled in the latest direction. They belong on the build record 
 - [PRODUCT_SPEC.md](PRODUCT_SPEC.md): age rules, safety, and the earlier feature list
 - [PILOT_PLAN.md](PILOT_PLAN.md): the first validation group
 - [BRAND.md](BRAND.md): name and visual direction
+- [CONVERSATION_TRANSCRIPT.md](CONVERSATION_TRANSCRIPT.md): working record of the product conversation that produced Callback
