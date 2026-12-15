@@ -235,4 +235,45 @@ describe("Callback v1 pilot", () => {
     const loaded = await hero.evaluate((image) => image.complete && image.naturalWidth > 0);
     assert.equal(loaded, true);
   });
+
+  test("service categories use icons instead of photos", async () => {
+    const design = page.locator('.cat[data-category="Design"]');
+    await design.waitFor();
+    assert.equal(await design.locator("img").count(), 0);
+    assert.equal(await design.locator("svg").count(), 1);
+    await design.locator("svg").click();
+    await page.waitForFunction(() => document.querySelector('.cat[data-category="Design"]').getAttribute("aria-pressed") === "true");
+    await page.getByRole("heading", { name: "Design a promotional flyer" }).waitFor();
+    assert.equal(await page.getByRole("heading", { name: "Edit a studio podcast" }).count(), 0);
+
+    const card = page.locator("article.media-card", { hasText: "Design a promotional flyer" });
+    assert.equal(await card.locator("img").count(), 0);
+    assert.equal(await card.locator("svg").count(), 1);
+  });
+
+  test("hero and reel slots stay as media for later videos", async () => {
+    assert.equal(await page.locator(".hero-visual img").count(), 1);
+    assert.equal(await page.locator(".reel img").count(), 3);
+    await page.getByText("Video slot").first().waitFor();
+  });
+
+  test("appearance follows the device light or dark setting", async () => {
+    await page.emulateMedia({ colorScheme: "light" });
+    const light = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    await page.emulateMedia({ colorScheme: "dark" });
+    const dark = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    assert.notEqual(light, dark);
+    const lightSum = light.match(/\d+/g).slice(0, 3).reduce((sum, value) => sum + Number(value), 0);
+    const darkSum = dark.match(/\d+/g).slice(0, 3).reduce((sum, value) => sum + Number(value), 0);
+    assert.ok(lightSum > darkSum);
+  });
+
+  test("primary controls are large enough to tap", async () => {
+    const explore = page.locator("#app").getByRole("link", { name: "Explore" });
+    const box = await explore.boundingBox();
+    assert.ok(box && box.height >= 44);
+    const dock = page.locator(".dock a").first();
+    const dockBox = await dock.boundingBox();
+    assert.ok(dockBox && dockBox.height >= 44);
+  });
 });

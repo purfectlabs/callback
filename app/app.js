@@ -30,16 +30,18 @@ const seedProjects = [
   project("assist", "Studio assistant internship", "Northline Studio", "Internship", "6 weeks", "Internship", 0, 18, "Shadow a producer. Any pay is arranged outside Callback.", true),
 ];
 
-const categories = [
-  ["Design", "media/cat-design.jpg"],
-  ["Marketing", "media/cat-marketing.jpg"],
-  ["Writing", "media/cat-writing.jpg"],
-  ["Video", "media/cat-video.jpg"],
-  ["Web", "media/cat-web.jpg"],
-  ["Research", "media/cat-research.jpg"],
-  ["Training", "media/cat-training.jpg"],
-  ["Internship", "media/cat-internship.jpg"],
-];
+const categories = ["Design", "Marketing", "Writing", "Video", "Web", "Research", "Training", "Internship"];
+
+const categoryIcons = {
+  Design: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5 14.5 6a2.1 2.1 0 0 1 3 3L7 19.5H4z"/><path d="m13 7.5 3.5 3.5"/></svg>',
+  Marketing: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l6 4V6L7 10H4z"/><path d="M16.5 9.5a4 4 0 0 1 0 5"/></svg>',
+  Writing: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M9 10h6M9 14h6"/></svg>',
+  Video: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="12" height="12" rx="2"/><path d="m15.5 10 5-2.5v9L15.5 14"/></svg>',
+  Web: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9h17"/></svg>',
+  Research: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5.5"/><path d="m15.5 15.5 4 4"/></svg>',
+  Training: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 6l8 3.5-8 3.5z"/><path d="M7 11.5v4.2c0 1.2 2.2 2.3 5 2.3s5-1.1 5-2.3v-4.2"/></svg>',
+  Internship: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8"/></svg>',
+};
 
 function project(id, title, business, level, hours, kind, budget, minAge, summary, listed) {
   return {
@@ -146,9 +148,8 @@ function interviewRequested(id) {
   return Object.keys(state.interviews).some((key) => key.endsWith(`:${id}`) && state.interviews[key]);
 }
 
-function categoryImage(kind) {
-  const match = categories.find(([name]) => name === kind);
-  return match ? match[1] : "media/cat-design.jpg";
+function categoryIcon(kind) {
+  return categoryIcons[kind] || categoryIcons.Design;
 }
 
 function visibleProjects() {
@@ -163,19 +164,19 @@ function visibleProjects() {
 }
 
 function categoryRow() {
-  const chips = [["All", ""]].concat(categories).map(([name, image]) => {
+  const chips = ["All"].concat(categories).map((name) => {
     const on = state.category === name ? " on" : "";
-    const img = image ? `<img src="${image}" alt="">` : "";
-    return `<button type="button" class="cat${on}" data-category="${name}">${img}<span>${name}</span></button>`;
+    const icon = name === "All" ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h10"/></svg>' : categoryIcon(name);
+    return `<button type="button" class="cat${on}" data-category="${name}" aria-pressed="${state.category === name}">${icon}<span>${name}</span></button>`;
   }).join("");
   return `<div class="cats" aria-label="Categories">${chips}</div>`;
 }
 
 function reelRow(kind) {
   const reels = kind === "employer"
-    ? [["media/reel-employer.jpg", "Post a listing"], ["media/cat-marketing.jpg", "See the work"], ["media/reel-interview.jpg", "Interview"]]
-    : [["media/reel-portfolio.jpg", "Show the work"], ["media/reel-interview.jpg", "Interview"], ["media/cat-design.jpg", "Make something"]];
-  return `<div class="reels">${reels.map(([src, label]) => `<figure class="reel"><img src="${src}" alt=""><figcaption>${label}</figcaption></figure>`).join("")}</div>`;
+    ? [["media/reel-employer.jpg", "Post a listing"], ["media/hero-employer.jpg", "See the work"], ["media/reel-interview.jpg", "Interview"]]
+    : [["media/reel-portfolio.jpg", "Show the work"], ["media/reel-interview.jpg", "Interview"], ["media/hero-youth.jpg", "Make something"]];
+  return `<div class="reels">${reels.map(([src, label]) => `<figure class="reel"><img src="${src}" alt=""><figcaption>${label}<span class="slot">Video slot</span></figcaption></figure>`).join("")}</div>`;
 }
 
 function navItems() {
@@ -195,7 +196,7 @@ function projectCard(item) {
   const work = state.work[item.id];
   const status = work ? work.status : item.listed ? "Open" : "Draft";
   return `<article class="card media-card">
-    <img src="${categoryImage(item.kind)}" alt="">
+    <div class="service-icon">${categoryIcon(item.kind)}</div>
     <span class="pill">${escapeHtml(item.kind)}</span>
     <h3>${escapeHtml(item.title)}</h3>
     <p class="price">${money(item.budget)}</p>
@@ -218,6 +219,7 @@ function homeYouth() {
   return `<section class="hero-visual">
     <img src="media/hero-youth.jpg" alt="">
     <div class="hero-copy">
+      <p class="slot">Video slot</p>
       <p class="pill clay">${person.band}</p>
       <h1>Get the callback.</h1>
       <a class="btn" href="#/explore">Explore</a>
@@ -241,6 +243,7 @@ function homeOwner() {
   return `<section class="hero-visual">
     <img src="media/hero-employer.jpg" alt="">
     <div class="hero-copy">
+      <p class="slot">Video slot</p>
       <p class="pill clay">Employer</p>
       <h1>Post the work.</h1>
       <a class="btn clay" href="#/create">Create listing</a>
@@ -249,9 +252,9 @@ function homeOwner() {
   ${reelRow("employer")}
   ${categoryRow()}
   <div class="grid">
-    <article class="card media-card"><img src="media/cat-design.jpg" alt=""><h3>${drafts.length} drafts</h3></article>
-    <article class="card media-card"><img src="media/cat-internship.jpg" alt=""><h3>${listed.length} live</h3></article>
-    <article class="card media-card"><img src="media/reel-portfolio.jpg" alt=""><h3><a href="#/talent">Talent</a></h3></article>
+    <article class="card media-card"><div class="service-icon">${categoryIcon("Design")}</div><h3>${drafts.length} drafts</h3></article>
+    <article class="card media-card"><div class="service-icon">${categoryIcon("Internship")}</div><h3>${listed.length} live</h3></article>
+    <article class="card media-card"><div class="service-icon">${categoryIcon("Training")}</div><h3><a href="#/talent">Talent</a></h3></article>
   </div>`;
 }
 
@@ -314,7 +317,7 @@ function projectView(id) {
       <span class="pill">${escapeHtml(item.kind)}</span>
       <h1>${escapeHtml(item.title)}</h1>
       <p class="meta">${escapeHtml(item.business)} · ${escapeHtml(item.hours)} · ages ${item.minAge}+</p>
-      <img class="detail-image" src="${categoryImage(item.kind)}" alt="">
+      <div class="detail-icon service-icon">${categoryIcon(item.kind)}</div>
       <p class="price">${money(item.budget)}</p>
       <p class="meta">${escapeHtml(item.hours)} · ${escapeHtml(item.safety)}</p>
       <p class="meta">Interview: ${interviewRequested(id) ? "Requested" : "Optional"}</p>
@@ -377,7 +380,7 @@ function portfolio() {
       <button class="btn secondary" type="submit">Save offer</button>
     </form>
     <div class="grid">
-      ${items.length ? items.map((item) => `<article class="card media-card"><img src="${categoryImage(item.kind)}" alt=""><span class="pill pine">Verified</span><h3>${escapeHtml(item.title)}</h3></article>`).join("") : `<article class="card"><h3>No verified work yet</h3></article>`}
+      ${items.length ? items.map((item) => `<article class="card media-card"><div class="service-icon">${categoryIcon(item.kind)}</div><span class="pill pine">Verified</span><h3>${escapeHtml(item.title)}</h3></article>`).join("") : `<article class="card"><h3>No verified work yet</h3></article>`}
       ${cert ? `<article class="card"><span class="pill pine">Callback certificate</span><h3>${escapeHtml(cert)}</h3></article>` : ""}
       ${cert && state.role === "noor" ? `<article class="card"><h3>Mentor later</h3><p class="meta">${state.mentorInterest.noor ? "Interest recorded" : "Paid or unpaid, still open"}</p><button class="btn secondary" id="mentor">Offer to mentor</button></article>` : ""}
     </div>`;
@@ -389,7 +392,7 @@ function talentView() {
     const person = people[id];
     const offer = state.services[id] ? escapeHtml(state.services[id]) : "No service offer yet";
     const goal = state.goals[id] ? escapeHtml(state.goals[id]) : "No goal yet";
-    return `<article class="card media-card"><img src="media/reel-portfolio.jpg" alt=""><h3>${escapeHtml(person.name)}</h3><p class="meta">${escapeHtml(person.band)}</p><p>${goal}</p><p class="meta">${offer}</p></article>`;
+    return `<article class="card media-card"><div class="service-icon monogram" aria-hidden="true">${escapeHtml(person.name.slice(0, 1))}</div><h3>${escapeHtml(person.name)}</h3><p class="meta">${escapeHtml(person.band)}</p><p>${goal}</p><p class="meta">${offer}</p></article>`;
   }).join("");
   return `<h1>Talent</h1><p class="meta">Sample people and the offers they saved.</p><div class="grid">${rows}</div>`;
 }
@@ -587,7 +590,8 @@ app.addEventListener("input", (event) => {
 });
 
 app.addEventListener("click", (event) => {
-  const target = event.target;
+  const raw = event.target;
+  const target = raw instanceof Element ? (raw.closest("button, a, [data-category]") || raw) : null;
   if (!(target instanceof HTMLElement)) return;
   if (target.id === "generate") {
     const need = document.getElementById("need");

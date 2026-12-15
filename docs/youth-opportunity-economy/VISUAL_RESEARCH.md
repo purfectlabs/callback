@@ -71,4 +71,4 @@ Pew Research Center surveys U.S. teens aged 13–17. The 2025 survey of 1,458 te
 
 The sources support a light appearance when the goal is reading and credibility, and a dark appearance when the person or the room asks for it. They do not support locking Callback to a dark field. Parents, school coordinators, and business owners share the same screens, and the reading studies favor a light field for normal vision.
 
-A later pass can follow the device light or dark setting, keep both appearances above the contrast minimum, and use icons for service categories. The current dark pilot can stay up while that pass is designed.
+The MVP pass follows the device light or dark setting, keeps both appearances readable, and uses icons for service categories. Hero and reel frames stay as media slots for explainer videos.
