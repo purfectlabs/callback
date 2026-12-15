@@ -1,0 +1,11 @@
+{
+  "name": "callback",
+  "private": true,
+  "description": "Callback sample pilot and browser tests",
+  "scripts": {
+    "test": "node --test tests/pilot.test.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}

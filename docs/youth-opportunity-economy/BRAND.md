@@ -19,7 +19,9 @@ The voice is direct and specific. It talks about work, hours, budgets, and finis
 
 ## Visual system
 
-The look is night-shift and forward-facing: dark field, sharp type, and a mint signal color. It should feel like a tool for the next few years, not a school portal and not a social feed.
+The MVP look follows the device light or dark setting. Service categories use simple icons. Hero and reel frames stay as media slots for later explainer videos. Type uses the system sans. Controls are at least 44px tall, focus is visible, and reduced motion turns off snap scrolling. The look should feel like a tool people can trust, not a school portal and not a social feed.
+
+The sources behind the light and dark discussion are in [VISUAL_RESEARCH.md](VISUAL_RESEARCH.md). Those notes cover reading studies, preference surveys, Apple’s appearance guidance, and the platforms teens use. They are separate from the current dark pilot.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -32,7 +34,7 @@ The look is night-shift and forward-facing: dark field, sharp type, and a mint s
 | Pulse | `#7AA7FF` | Links and secondary signal |
 | Amber | `#FFB15C` | Budgets |
 
-Type: **Syne** for headlines, **Space Grotesk** for interface text. If those fonts do not load, the app falls back to a system sans.
+Type: the system sans, so the interface stays readable when a webfont does not load.
 
 Mark: two rising steps in mint and ice, a first step and a next step. Wordmark is Callback in Syne.
 
