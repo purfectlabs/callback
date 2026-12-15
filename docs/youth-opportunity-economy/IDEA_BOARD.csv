@@ -1,0 +1,61 @@
+Column,Idea,Side,Notes
+Build next,Organization signup,Organizations,"Companies, small businesses, nonprofits, schools, training programs."
+Build next,US verification,Organizations,"US phone, EIN check, business name and address, human review. Method not final."
+Build next,Listing types,Organizations,"Internship, training, scoped project."
+Build next,Value or pay range,Organizations,Optional. Payment stays outside Callback.
+Build next,People signup,People,"Young people plus parents, schools, and mentors."
+Build next,Age bands,People,"13–15 discovery and training. 16–24 internships, training, and projects where the law allows."
+Build next,Work examples and portfolio links,People,Submit what exists. The person manages the portfolio.
+Build next,Volunteer portfolio help,People,Help putting work on the portfolio. Paid helper model is undecided.
+Build next,Agreement record,Both,"Who, what, dates, listing type, value if any, supervisor, completion."
+Build next,Completion status,Both,Organization marks fulfillment. A supervising adult also marks it for a minor.
+Build next,AI listing draft,Organizations,Turn a plain-language need into a listing the organization edits and confirms.
+Build next,AI matching,Both,"Match on skills, portfolio evidence, age band, and interests."
+Build next,Opportunity chat,People,"Agentic chat to find internships, training, and projects the person can take."
+Build next,Admin verification queue,Both,"See pending, verified, and failed signups."
+Build next,Visual-first screens,Both,"Heroes, reels, and short labels. Little paragraph copy."
+Build next,Marketplace categories,Both,"Design, Marketing, Writing, Video, Web, Research, Training, Internship."
+Build next,AI imagery for heroes and demos,Both,Use generated images until real portfolio or listing media exists.
+Build next,Optional interviews,Both,A listing may offer a supervised interview. Not required to apply.
+Build next,Graduates and creatives,People,"The go-to place to define a goal and show work, not only a teen board."
+Build next,Offer work or a service,People,"A person can present what they can do, in a modern portfolio-first way."
+Build next,Businesses seeking talent or help,Organizations,"Find people, get a project done, or offer training."
+Build next,A full opportunity catalog,Both,"The home screen should feel full: many listings, categories, reels, and next steps."
+Keep,"Create opportunities, not only match existing ones",,A business need can become a listing.
+Keep,Youth access stays free,,Organizations may pay later. Undecided.
+Keep,Parent consent under 18,,Required before a minor takes a listing.
+Keep,School or mentor supervision,,Status visible to the supervising adult.
+Keep,No accounts under 13,,Product is not directed at children under 13.
+Keep,No open stranger messaging,,Messages stay in a supervised space.
+Keep,No public bidding,,People are not ranked by lowest price.
+Keep,Supervised workspace,,"Scope, tasks, files, feedback, status history."
+Keep,Verified portfolio evidence,,Confirmed work is distinct from self-described skill.
+Keep,"Parent, school, and organization dashboards",,"Status, approvals, and outcomes."
+Keep,Mentorship cohorts,,"Tied to a school, project, or path. Not an open social network."
+Decide,Verification method,,"Phone, EIN, human review, or a combination."
+Decide,Phone check for young people,,"Required, or only for organizations."
+Decide,Failed verification,,"What the person sees, and whether they can retry."
+Decide,Listing review,,Who approves a listing before it is public.
+Decide,Incomplete work,,How a dispute is recorded.
+Decide,Reviews,,Whether organization and participant reviews are public.
+Decide,Who accepts an agreement,,"The minor, or only a parent or school."
+Decide,Off-platform pay,,"Who owns employment status, taxes, and hour rules."
+Decide,Portfolio helper access,,What a volunteer or paid helper can see.
+Decide,Data retention,,"How long records stay, and how deletion works."
+Decide,Notifications,,"Matches, messages, and agreement status."
+Decide,Accessibility,,Chat and listing forms.
+Decide,Fraud,,"Duplicate accounts, fake portfolios, disappearing organizations."
+Decide,Boosted listings in version 1,,Allowed or held.
+Decide,Portfolio help at launch,,"Volunteer only, or also paid."
+Decide,Interview rules,,"Who may request one, and whether a parent joins for anyone under 18."
+Decide,Callback name,,Trademark and domain check.
+Later,Global signup,,"Only after US verification works, with each country’s rules."
+Later,Incentives,,For finishing training or a first project. Must not buy access to minors.
+Later,Boosted listings,,Organization promotion. Verification still required.
+Later,Paid organization plan,,After the free youth side is working.
+Later,Paid portfolio helpers,,After the volunteer path is defined.
+Later,Public portfolio links for ages 16–17,,Needs parent consent.
+Later,Job offer after the work,,The organization can offer a position after a completed opportunity.
+Later,Callback certificate,,A certificate for completed training or verified work. What it proves is still open.
+Later,Mentor later youth,,People who have done the work can mentor teens later. Paid or unpaid is undecided.
+Later,Goal setting,,A young adult can define a goal and see opportunities that move it forward.

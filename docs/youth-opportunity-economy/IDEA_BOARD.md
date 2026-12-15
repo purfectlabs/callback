@@ -91,6 +91,14 @@ Columns:
 | Mentor later youth | People who have done the work can mentor teens later. Paid or unpaid is undecided. |
 | Goal setting | A young adult can define a goal and see opportunities that move it forward. |
 
+## Downloads
+
+Same board in other formats:
+
+- [IDEA_BOARD.csv](IDEA_BOARD.csv) — open in Sheets or Excel
+- [IDEA_BOARD.html](IDEA_BOARD.html) — printable page
+- [IDEA_BOARD.md](IDEA_BOARD.md) — this document
+
 ## Related documents
 
 - [BUILD_RECORD.md](BUILD_RECORD.md)
