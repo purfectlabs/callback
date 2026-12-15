@@ -4,7 +4,7 @@ Callback is where graduates, creatives, and young adults define a goal, show the
 
 The planning documents are not legal advice. The app is a usable pilot with sample people and sample opportunities. It records goals, listings, interviews, completed work, and certificates. It does not move money.
 
-- [Idea board](docs/youth-opportunity-economy/IDEA_BOARD.md): ideas to build next, keep, decide, or leave for later.
+- [Idea board](docs/youth-opportunity-economy/IDEA_BOARD.md): ideas to build next, keep, decide, or leave for later ([CSV](docs/youth-opportunity-economy/IDEA_BOARD.csv), [HTML](docs/youth-opportunity-economy/IDEA_BOARD.html)).
 - [Build record](docs/youth-opportunity-economy/BUILD_RECORD.md): the current direction for the next build, including both sides of the platform, US verification, listings, agreements, portfolios, and AI.
 - [Product spec](docs/youth-opportunity-economy/PRODUCT_SPEC.md): mission, age rules, first features, safety requirements, competitors, and untested pricing.
 - [Pilot plan](docs/youth-opportunity-economy/PILOT_PLAN.md): 10 businesses, one school or youth organization, 30–50 young people, and the checks that decide whether the idea should proceed.
